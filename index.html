@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1 ano e 1 mês 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose: #c0445a;
+      --rose-light: #f7d6dc;
+      --rose-pale: #fdf0f2;
+      --gold: #c9a96e;
+      --gold-light: #f5e6cc;
+      --dark: #2a1a1e;
+      --text: #3d2028;
+      --muted: #8c6068;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #fdf0f2;
+      font-family: 'Lato', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── PARTICLES ── */
+    #particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 18px;
+      animation: floatUp linear infinite;
+      opacity: 0;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.2rem;
+      border-radius: 100px;
+      border: 1px solid var(--gold);
+      margin-bottom: 1.5rem;
+      animation: fadeSlideDown 1s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 1.05;
+      color: var(--rose);
+      animation: fadeSlideDown 1s ease 0.2s both;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero p {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 420px;
+      line-height: 1.7;
+      animation: fadeSlideDown 1s ease 0.4s both;
+    }
+
+    .scroll-hint {
+      margin-top: 3rem;
+      animation: fadeSlideDown 1s ease 0.6s both, bounce 2s ease 1.6s infinite;
+      font-size: 1.5rem;
+      color: var(--rose-light);
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(10px); }
+    }
+
+    /* ── COUNTER SECTION ── */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3rem;
+    }
+
+    .counter-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .counter-card {
+      background: white;
+      border: 1px solid var(--rose-light);
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      text-align: center;
+      min-width: 140px;
+      flex: 1;
+      max-width: 200px;
+      box-shadow: 0 4px 30px rgba(192, 68, 90, 0.07);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .counter-card:nth-child(1) { animation-delay: 0.1s; }
+    .counter-card:nth-child(2) { animation-delay: 0.2s; }
+    .counter-card:nth-child(3) { animation-delay: 0.3s; }
+    .counter-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .counter-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--rose);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .counter-unit {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    /* ── REASONS SECTION ── */
+    .reasons-section {
+      background: white;
+      padding: 5rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reasons-section::before,
+    .reasons-section::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 60px;
+      background: var(--rose-pale);
+    }
+
+    .reasons-section::before { top: -1px; clip-path: ellipse(55% 100% at 50% 0%); }
+    .reasons-section::after  { bottom: -1px; clip-path: ellipse(55% 100% at 50% 100%); }
+
+    .reasons-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      text-align: center;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .reasons-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 3rem;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .reason-card {
+      border: 1px solid var(--rose-light);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(192, 68, 90, 0.12);
+    }
+
+    .reason-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+    .reason-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--rose);
+      margin-bottom: 0.4rem;
+    }
+
+    .reason-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── LETTER SECTION ── */
+    .letter-section {
+      padding: 6rem 2rem;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .letter-wrap {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .letter {
+      background: white;
+      border-radius: 24px;
+      padding: 3rem;
+      border: 1px solid var(--rose-light);
+      box-shadow: 0 8px 60px rgba(192, 68, 90, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter::before {
+      content: '❝';
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+      font-size: 6rem;
+      color: var(--rose-light);
+      font-family: serif;
+      line-height: 1;
+    }
+
+    .letter-greeting {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--rose);
+      margin-bottom: 1.5rem;
+    }
+
+    .letter p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .letter-sign {
+      margin-top: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.3rem;
+    }
+
+    /* ── HEARTS BURST BUTTON ── */
+    .btn-section {
+      text-align: center;
+      padding: 2rem 2rem 6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .burst-btn {
+      background: var(--rose);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      padding: 1rem 2.8rem;
+      font-size: 1rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 30px rgba(192, 68, 90, 0.35);
+      position: relative;
+    }
+
+    .burst-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 40px rgba(192, 68, 90, 0.45);
+    }
+
+    .burst-btn:active { transform: scale(0.97); }
+
+    /* ── HEART BURST ANIMATION ── */
+    .burst-heart {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      animation: burstFly 1.2s ease-out forwards;
+      z-index: 9999;
+    }
+
+    @keyframes burstFly {
+      0%   { opacity: 1; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.5); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rose-light);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div id="particles"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Hoje é um dia especial ✦</div>
+  <h1>
+    1 Ano
+    <span>&amp; 1 Mês</span>
+  </h1>
+  <p>Trinta e três meses, quatrocentos dias… te amei em cada um deles e vou te amar em todos em diante.</p>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- COUNTER -->
+<section class="section reveal">
+  <div class="section-label">✦ nosso tempo juntos ✦</div>
+  <div class="counter-grid" id="counters">
+    <div class="counter-card">
+      <div class="counter-num" id="c-days">0</div>
+      <div class="counter-unit">Dias</div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-num" id="c-hours">0</div>
+      <div class="counter-unit">Horas</div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-num" id="c-minutes">0</div>
+      <div class="counter-unit">Minutos</div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-num" id="c-seconds">0</div>
+      <div class="counter-unit">Segundos</div>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section class="reasons-section reveal">
+  <div class="section-label">✦ por que te amo ✦</div>
+  <h2 class="reasons-title">Razões sem fim</h2>
+  <p class="reasons-sub">Aqui vão só algumas — a lista é infinita.</p>
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <div class="reason-icon"></div>
+      <div class="reason-title">Seu jeito de ser</div>
+      <div class="reason-text">Cada passeio, cada risada sua, cada olhar, tudo em você me encanta sem precisar de esforço.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-title">Me sinto em casa</div>
+      <div class="reason-text">No seu colo, no seu silêncio, no seu abraço, é onde eu mais quero estar no mundo.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-title">Você me faz crescer</div>
+      <div class="reason-text">Sou uma versão melhor de mim quando estou do seu lado. Você me inspira todo dia.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-title">A vida é mais divertida</div>
+      <div class="reason-text">Com você, até o dia mais comum vira aventura, qualquer coisa fica especial do seu lado.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-title">Nossos segredos</div>
+      <div class="reason-text">Só nós dois sabemos. Essas coisas pequenas que fazem o nosso amor ser único no mundo.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-title">O que ainda vem</div>
+      <div class="reason-text">Mal posso esperar por tudo que ainda vamos viver. Com você, o futuro me dá vontade de sorrir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section reveal">
+  <div class="letter-wrap">
+    <div class="section-label" style="margin-bottom:2rem">✦ uma carta pra você ✦</div>
+    <div class="letter">
+      <div class="letter-greeting">Meu amor,</div>
+      <p>Já faz 1 ano e 1 mês desde aquele dia que mudou tudo. E hoje, olhando p trás, sinto que cada segundo contou — cada risada, cada abraço, cada mensagem de bom dia.</p>
+      <p>Você chegou na minha vida de um jeito que eu não esperava, e ficou de um jeito que eu nunca vou querer deixar ir. Você é minha paz, minha bagunça, minha pessoa favorita no mundo.</p>
+      <p>Obrigado por existir, por me escolher todo dia, por ser exatamente quem você é. Não existe palavra que caiba tudo que sinto — mas espero que esse projeto faça você sorrir e sentir um pouquinho do quanto te amo.</p>
+      <div class="letter-sign">Sempre seu 💕</div>
+    </div>
+  </div>
+</section>
+
+<!-- BUTTON -->
+<div class="btn-section reveal">
+  <button class="burst-btn" onclick="heartBurst(event)">
+    💖 Mande um beijo
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  feito com muito amor · <span id="today"></span>
+</footer>
+
+<script>
+  // ── PARTICLES ──
+  const emojis = ['🌸','💕','✨','🌷','💗','🌹','💫','🍓','🌺'];
+  const container = document.getElementById('particles');
+
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (8 + Math.random() * 14) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    p.style.fontSize = (14 + Math.random() * 14) + 'px';
+    container.appendChild(p);
+  }
+
+  // ── COUNTER ──
+  // Change this date to when you two started dating!
+  const startDate = new Date('2025-03-23T00:00:00');
+
+  function updateCounter() {
+    const now = new Date();
+    const diff = now - startDate;
+    const days    = Math.floor(diff / 86400000);
+    const hours   = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    const animate = (el, val) => {
+      const cur = parseInt(el.textContent) || 0;
+      if (cur !== val) el.textContent = val;
+    };
+
+    animate(document.getElementById('c-days'),    days);
+    animate(document.getElementById('c-hours'),   hours);
+    animate(document.getElementById('c-minutes'), minutes);
+    animate(document.getElementById('c-seconds'), seconds);
+  }
+
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  // ── FOOTER DATE ──
+  document.getElementById('today').textContent = new Date().toLocaleDateString('pt-BR', {
+    day: 'numeric', month: 'long', year: 'numeric'
+  });
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── HEART BURST ──
+  function heartBurst(e) {
+    const count = 20;
+    const bx = e.clientX, by = e.clientY;
+    const hearts = ['💕','💗','💖','💝','💓','❤️','🌸'];
+    for (let i = 0; i < count; i++) {
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      const angle = (Math.PI * 2 / count) * i + Math.random() * 0.5;
+      const dist  = 80 + Math.random() * 160;
+      h.style.left = bx + 'px';
+      h.style.top  = by + 'px';
+      h.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      h.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      h.style.animationDuration = (0.8 + Math.random() * 0.6) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1500);
+    }
+  }
+</script>
+</body>
+</html>
